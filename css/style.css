@@ -27,7 +27,6 @@ section {
 }
 
 h2 {
-    font-size: 36px;
     margin-bottom: 20px;
     font-weight: 700;
 }
@@ -278,13 +277,11 @@ button:hover {
 
 /* Стилізація заголовків та тексту */
 .science-text h2 {
-    font-size: 36px;
     margin-bottom: 20px;
     color: #ffffff;
 }
 
 .science-text h3 {
-    font-size: 24px;
     margin-bottom: 20px;
     color: #ffffff;
     font-weight: normal;

@@ -5,6 +5,7 @@
 @import "abstractions/mixins";
 @import "base/general";
 @import "base/header";
+@import "base/header-responsive";
 @import "base/footer";
 @import "components/banner";
 @import "components/feedbacks";
@@ -12,3 +13,4 @@
 @import "components/news";
 @import "components/specialties";
 @import "components/grid-page";
+@import "components/layout";

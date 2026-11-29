@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="uk" xmlns="http://www.w3.org/1999/html">
 <head>
-  <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/main.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кафедра ІКТ ХАІ</title>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
@@ -14,7 +15,10 @@
     <img src="images/logo.png" alt="Логотип кафедри ІКТ" title="Логотип D://CT">
   </div>
   <nav>
-    <ul class="main-menu">
+    <div class="burger-menu">
+      <button class="menu-toggle button" type="button" aria-expanded="false" aria-controls="main-menu">Меню</button>
+    </div>
+    <ul class="main-menu" id="main-menu">
       <li><a class="menu-link" href="#specialties">СПЕЦІАЛЬНОСТІ</a></li>
       <li><a class="menu-link" href="#science">НАУКА</a></li>
       <li><a class="menu-link" href="#news">НОВИНИ</a></li>
