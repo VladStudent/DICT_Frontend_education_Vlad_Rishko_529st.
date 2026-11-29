@@ -1,0 +1,72 @@
+// Адаптивна шапка: бургер-меню на мобільних і планшетах, повне меню на десктопі
+header {
+  position: relative;
+  z-index: 100;
+  gap: 10px;
+
+  nav {
+    display: flex;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+
+    .burger-menu {
+      margin-left: auto;
+      width: fit-content;
+
+      .menu-toggle {
+        margin: 0;
+        cursor: pointer;
+      }
+    }
+
+    .main-menu {
+      display: none;
+
+      &.show {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 20px;
+        background: var(--primary-color);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+    }
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  header {
+    gap: 20px;
+  }
+}
+
+@media (min-width: $bp-desktop) {
+  header {
+    nav {
+      flex: none;
+      width: calc(100% - 292px);
+      justify-content: center;
+
+      .burger-menu {
+        display: none;
+      }
+
+      .main-menu {
+        display: flex;
+
+        &.show {
+          position: static;
+          width: auto;
+          padding: 0;
+          background: none;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}

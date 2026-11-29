@@ -1,0 +1,150 @@
+// Сторінка grid.html: CSS Grid макет (mobile-first)
+$grid-dark: #3a3a3a;
+$grid-nav: #e3e3e3;
+$grid-side: #ececec;
+
+.grid-layout {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+
+  // Мобільні: одна колонка
+  .page {
+    max-width: $widedesk;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "intro"
+      "main"
+      "sidebar"
+      "sidebar2"
+      "footer";
+  }
+
+  .page-header,
+  .page-footer {
+    display: block;
+    padding: 40px 20px;
+    background: $grid-dark;
+    color: #ffffff;
+    text-align: center;
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  .page-header {
+    grid-area: header;
+  }
+
+  .page-nav {
+    grid-area: nav;
+    background: $grid-nav;
+    padding: 20px;
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    a {
+      color: #1d1d1d;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--red-color);
+      }
+    }
+  }
+
+  .intro {
+    grid-area: intro;
+    padding: 30px 20px 10px;
+  }
+
+  .content {
+    grid-area: main;
+    background: #ffffff;
+    color: #1d1d1d;
+    padding: 20px;
+  }
+
+  .sidebar,
+  .sidebar-left {
+    background: $grid-side;
+    color: #1d1d1d;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+  }
+
+  .sidebar-left {
+    grid-area: sidebar2;
+  }
+
+  .page-footer {
+    grid-area: footer;
+    padding: 20px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+
+  // Планшети: дві колонки
+  @media (min-width: $bp-tablet) {
+    .page {
+      grid-template-columns: 1fr 240px;
+      grid-template-areas:
+        "header  header"
+        "nav     nav"
+        "intro   intro"
+        "main    sidebar"
+        "main    sidebar2"
+        "footer  footer";
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  // Десктопи: три колонки
+  @media (min-width: $bp-desktop) {
+    .page {
+      grid-template-columns: 200px 1fr 240px;
+      grid-template-areas:
+        "header  header header"
+        "nav     nav    nav"
+        "intro   intro  intro"
+        "sidebar2 main  sidebar"
+        "footer  footer footer";
+    }
+
+    .gallery {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

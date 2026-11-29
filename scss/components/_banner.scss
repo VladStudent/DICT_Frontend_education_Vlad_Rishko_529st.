@@ -1,0 +1,79 @@
+// Банер (mobile-first)
+#banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+
+  .content-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    z-index: 9;
+
+    h1 {
+      margin: 0;
+    }
+
+    .description {
+      p {
+        margin: 0;
+      }
+    }
+
+    .button {
+      text-decoration: none;
+      cursor: pointer;
+      margin: 0;
+    }
+  }
+
+  .image-wrapper {
+    width: 80%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+// Планшети
+@media (min-width: $bp-tablet) {
+  #banner {
+    flex-direction: row;
+    height: 560px;
+
+    .content-wrapper {
+      width: 60%;
+    }
+
+    .image-wrapper {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      width: 45%;
+    }
+  }
+}
+
+// Десктопи
+@media (min-width: $bp-desktop) {
+  #banner {
+    height: 720px;
+
+    .content-wrapper {
+      width: 67%;
+    }
+
+    .image-wrapper {
+      top: -80px;
+      width: auto;
+      max-width: 45%;
+    }
+  }
+}
