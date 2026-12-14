@@ -1,0 +1,141 @@
+// Адаптивні макети секцій головної сторінки (mobile-first)
+
+// Мобільні: одна колонка
+#specialties {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card h3 {
+    font-size: 32px;
+  }
+}
+
+#numbers {
+  .stats-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat {
+    border-left: none;
+    border-bottom: 1px solid var(--red-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    h3 {
+      font-size: 36px;
+    }
+  }
+}
+
+#science {
+  flex-direction: column;
+  gap: 30px;
+  padding: 40px 0;
+}
+
+#contacts .contact-details {
+  flex-direction: column;
+  gap: 30px;
+}
+
+footer {
+  .footer-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-address,
+  .footer-logo,
+  .footer-contacts {
+    flex: none;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+// Планшети: дві колонки
+@media (min-width: $bp-tablet) {
+  #specialties .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  #numbers {
+    .stats-container {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat {
+      flex: 1 1 50%;
+    }
+  }
+
+  #science {
+    flex-direction: row;
+    gap: 30px;
+    padding: 60px 0;
+  }
+
+  #contacts .contact-details {
+    flex-direction: row;
+  }
+
+  footer {
+    .footer-content {
+      flex-direction: row;
+    }
+
+    .footer-address,
+    .footer-logo,
+    .footer-contacts {
+      flex: 1;
+    }
+
+    .footer-address {
+      text-align: left;
+    }
+
+    .footer-contacts {
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Десктопи: чотири колонки в блоці «в числах»
+@media (min-width: $bp-desktop) {
+  #specialties .card h3 {
+    font-size: 48px;
+  }
+
+  #numbers {
+    .stats-container {
+      flex-wrap: nowrap;
+    }
+
+    .stat {
+      flex: 1;
+      border-bottom: none;
+      border-left: 1px solid var(--red-color);
+
+      &:last-child {
+        border-left: none;
+      }
+
+      h3 {
+        font-size: 56px;
+      }
+    }
+  }
+
+  #science {
+    gap: 60px;
+    padding: 80px 10%;
+  }
+}
